@@ -1,0 +1,32 @@
+:root{--bg:#f5f7fb;--card:#fff;--accent:#2b6cdf}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+header{background:var(--accent);color:#fff;padding:12px 18px}
+.app{max-width:1100px;margin:18px auto;padding:8px}
+.dashboard{display:flex;gap:12px;margin:12px 0}
+.card{background:var(--card);padding:12px;border-radius:6px;flex:1;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.main-grid{display:grid;grid-template-columns:320px 1fr;gap:12px}
+.appt-form{background:var(--card);padding:12px;border-radius:6px}
+.appt-form label{display:block;margin-bottom:8px;font-size:14px}
+.appt-form input[type=text], .appt-form input[type=datetime-local], .appt-form input[type=number]{width:100%;padding:8px;margin-top:4px}
+.appt-form button{margin-top:8px;padding:8px 12px;background:var(--accent);color:#fff;border:none;border-radius:4px}
+.appt-list{background:var(--card);padding:12px;border-radius:6px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px;border-bottom:1px solid #f0f0f0;text-align:left}
+.high{background:rgba(255,220,220,0.6)}
+.explain{font-size:12px;color:#555}
+.controls{display:flex;gap:8px;margin-bottom:8px}
+@media(max-width:800px){.main-grid{grid-template-columns:1fr}.controls{flex-direction:column}}
+
+/* Accessibility: visible focus outlines */
+button:focus, input:focus, select:focus, textarea:focus {
+	outline: 3px solid rgba(43,108,223,0.35);
+	outline-offset: 2px;
+}
+
+/* Ensure sufficient contrast for accent (fallback) */
+:root{--accent:#204ecf}
+
+/* Skip link */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:static;left:auto;width:auto;height:auto;padding:8px;background:#fff;color:#000;border:1px solid #ccc;z-index:9999}
